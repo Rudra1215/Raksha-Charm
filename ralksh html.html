@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raksha Charm: How to Use</title>
+<meta name="claude:search" content="A dark, premium quick-start manual for the Raksha Charm SOS safety locket prototype. It shows how to charge it, pair it over Bluetooth with the nRF Connect app, send an SOS, and read the light signals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0a10;--card:#15131c;--line:#2c2836;--text:#f3efe6;--mute:#a9a3b5;--gold:#d9b46a;--red:#e0475b;--blue:#5aa9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(900px 500px at 50% -100px,#2a1c33 0,transparent 70%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 18px 56px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2.3rem,10vw,3.6rem);color:var(--gold)}
+h2{font-size:1.55rem;margin:44px 0 14px}
+h3{font-size:1.05rem}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{text-align:center;padding-top:20px}
+header svg{width:128px;height:auto;filter:drop-shadow(0 0 28px #d9b46a55)}
+.hi{color:var(--mute)}
+.tag{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+nav a{border:1px solid var(--line);border-radius:99px;padding:7px 16px;text-decoration:none;font-size:.9rem;background:var(--card)}
+.note{margin-top:22px;border:1px solid #e0475b66;background:#e0475b14;border-radius:14px;padding:14px 16px;text-align:left;font-size:.92rem}
+</style>
+<header>
+<svg viewBox="0 0 120 140" role="img" aria-label="Locket illustration">
+<path d="M28 4 60 34 92 4" fill="none" stroke="#d9b46a" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="60" cy="38" r="7" fill="none" stroke="#d9b46a" stroke-width="3"/>
+<circle cx="60" cy="88" r="44" fill="#15131c" stroke="#d9b46a" stroke-width="4"/>
+<circle cx="60" cy="88" r="34" fill="none" stroke="#d9b46a" stroke-opacity=".4"/>
+<path d="M60 66 80 74v14c0 12-9 20-20 25-11-5-20-13-20-25V74Z" fill="#d9b46a"/>
+<path d="m51 88 7 7 12-14" fill="none" stroke="#15131c" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<p class="tag">Quick-start manual</p>
+<h1>Raksha Charm</h1>
+<p class="hi" lang="hi">छोटा लॉकेट, बड़ी सुरक्षा</p>
+<p>Small locket, big protection.</p>
+<nav><a href="#setup">Set up</a><a href="#sos">Send SOS</a><a href="#lights">Lights</a><a href="#help">Help</a></nav>
+<div class="note"><strong>Prototype:</strong> the SOS goes only to <strong>your own phone</strong> over Bluetooth. It does not call anyone, alert police or share your location. In an emergency, <strong>call 112</strong>.</div>
+</header>
+
+<style>
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 62px;margin-bottom:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:600}
+ol.steps p{color:var(--mute);font-size:.95rem}
+.apps{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.apps a{border:1px solid var(--gold);border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:.9rem}
+</style>
+<section id="setup">
+<h2>Set up (first time)</h2>
+<ol class="steps">
+<li><h3>Charge the charm</h3><p>Plug a micro-USB cable into the <strong>micro-USB port</strong>. The USB-C port is for programming the device.</p></li>
+<li><h3>Get the app on your phone</h3><p>Install the free <strong>nRF Connect for Mobile</strong> app by Nordic Semiconductor.</p>
+<div class="apps"><a href="https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp" target="_blank" rel="noopener">Android</a><a href="https://apps.apple.com/app/id1054362403" target="_blank" rel="noopener">iPhone / iPad</a></div></li>
+<li><h3>Turn the charm's Bluetooth on</h3><p><strong>Long-press</strong> the button on the back until the blue light flashes <strong>5 times</strong>.</p></li>
+<li><h3>Connect</h3><p>Switch on your phone's Bluetooth and allow the app's permissions. Open nRF Connect, scan, find your Raksha Charm in the list and tap <strong>Connect</strong>.</p></li>
+<li><h3>Turn on notifications</h3><p>Open the charm's service and enable notifications (the down-arrow icon, or Subscribe). Without this, the SOS message may not appear.</p></li>
+</ol>
+</section>
+
+<style>
+.sos{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 18px}
+.btn{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7b8a,var(--red) 60%,#8c1d30);display:grid;place-items:center;font-weight:700;font-size:1.5rem;animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 #e0475b88}100%{box-shadow:0 0 0 26px #e0475b00}}
+</style>
+<section id="sos">
+<h2>Send an SOS</h2>
+<div class="sos">
+<div class="btn" aria-hidden="true">SOS</div>
+<h3>Short-press the back button once</h3>
+<p class="hi">With Bluetooth on and the app connected, the SOS message shows up in nRF Connect on your phone.</p>
+</div>
+</section>
+
+<style>
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.dots{display:flex;gap:7px;flex:none}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+</style>
+<section id="lights">
+<h2>Button and light guide</h2>
+<div class="row"><div><h3>Long press: Bluetooth ON</h3><span class="hi">5 blue flashes</span></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="row"><div><h3>Long press again: Bluetooth OFF</h3><span class="hi">3 blue flashes</span></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="row"><div><h3>Short press: SOS</h3><span class="hi">Sends the message to the connected phone</span></div></div>
+<p class="hi" style="margin-top:12px">Bluetooth starts off, so turn it on before you need the charm.</p>
+</section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin-top:8px}
+ul{padding-left:20px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:44px}
+</style>
+<section id="help">
+<h2>If something doesn't work</h2>
+<details><summary>The charm isn't in the scan list</summary><p>Check that you saw 5 flashes, keep the phone close, then scan again. Charge the charm if the light doesn't respond.</p></details>
+<details><summary>No SOS message on the phone</summary><p>Check the app still says connected and notifications are on. Press the button once, briefly.</p></details>
+<details><summary>It disconnected</summary><p>Bluetooth has a short range. Bring the phone near, then tap Connect again.</p></details>
+<h2>Stay safe</h2>
+<ul>
+<li>Test an SOS before you rely on the charm.</li>
+<li>Keep it charged, and keep it away from water and heat.</li>
+<li>Do not use it as your only safety device. Call 112 in an emergency.</li>
+</ul>
+</section>
+<footer>Raksha Charm: safety you wear every day.</footer>
+</main>
+</body>
+</html>
